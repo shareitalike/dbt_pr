@@ -1,0 +1,38 @@
+***Updated sources.yml with freshness checks:
+
+
+version: 2
+
+sources:
+  - name: btc
+    database: btc
+    schema: btc_schema
+    tables:
+      - name: btc
+        freshness:
+          warn_after:
+            count: 1
+            period: hour
+          error_after:
+            count: 3
+            period: hour
+        loaded_at_field: BLOCK_TIMESTAMP
+
+
+****
+
+Command to check source freshness:
+
+
+		dbt source freshness
+
+
+- The freshness block helps monitor how up-to-date your source data is.
+
+- warn_after triggers a warning if the data is older than 1 hour.
+
+- error_after triggers an error if the data is older than 3 hours.
+
+- loaded_at_field tells dbt which column to check for freshness (e.g. BLOCK_TIMESTAMP).
+
+- Run dbt source freshness to see the current state of your sources.

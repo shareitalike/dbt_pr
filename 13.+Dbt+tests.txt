@@ -1,0 +1,25 @@
+***schema.yml file:
+
+
+version: 2
+
+models:
+  - name: stg_btc
+    columns:
+      - name: HASH_KEY
+        tests:
+          - unique
+          - not_null
+
+
+
+***
+
+Commands used in this lecture
+
+		# Run the model
+		dbt run -m stg_btc
+		
+		
+		# Run the tests
+		dbt test

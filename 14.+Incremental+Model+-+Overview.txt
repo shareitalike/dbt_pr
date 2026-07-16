@@ -1,0 +1,8 @@
+
+
+Links used in this lecture:
+
+
+- https://docs.getdbt.com/docs/build/incremental-models
+
+- https://docs.getdbt.com/docs/build/incremental-strategy
