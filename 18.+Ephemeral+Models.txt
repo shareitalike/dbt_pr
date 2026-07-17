@@ -1,0 +1,44 @@
+Model  stg_btc_transactions.sql:
+
+***
+
+{{ config(materialized='ephemeral')}}
+
+select
+*
+from {{ ref('stg_btc_outputs')}}
+
+where is_coinbase = false
+
+
+***
+
+
+
+
+
+
+
+Model for whale_alert.sql:
+
+***
+
+select
+output_address,
+sum(output_value) as total_sent,
+count(*) as tx_count
+
+from {{ ref('stg_btc_transactions')}}
+
+where output_value > 10
+
+group by output_address
+order by total_sent desc
+
+***
+
+
+
+Command used in this lecture:
+
+	dbt run -m whale_alert --debug
