@@ -1,0 +1,42 @@
+
+
+Main Yaml files of a dbt Project:
+
+📝 These files must have the exact names:
+
+	dbt_project.yml file
+	packages.yml file
+
+✅ These files should be placed in the models folder:
+
+	sources.yml
+	schema.yml
+	
+
+
+Sources.yml file:
+*****
+
+version: 2
+
+
+sources:
+  - name: btc
+    database: btc
+    schema: btc_schema
+    tables:
+      - name: btc
+
+*****
+
+
+
+
+New model: stg_btc.sql
+*****
+
+select
+*
+from {{ source('btc','btc')}}
+
+*****
